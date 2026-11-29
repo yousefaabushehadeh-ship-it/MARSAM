@@ -5,6 +5,7 @@
   try { if (!H && window.SALAS) H = window.SALAS } catch (e) {}
   if (!H) { var p = location.pathname.replace(/[^/]*$/, ''); location.replace(p + 'index.html'); return }
   var ROOT = H.root
+  window.__salasSkipIntro = !!H.introPlaying
   function map(u) {
     if (typeof u !== 'string' || u.charAt(0) !== '/' || u.charAt(1) === '/') return u
     var m = /^\/media\/([\w.-]+)/.exec(u)

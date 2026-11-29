@@ -54,7 +54,8 @@ const VIEWS = {
   staff: { label: 'كل شاشات الموظفين', src: 'staff.html#/' },
   staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html#/display', hidden: true }
 }
-const intro = document.getElementById('intro'); const endIntro = () => { intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800)
+SALAS.introPlaying = true
+const intro = document.getElementById('intro'); const endIntro = () => { SALAS.introPlaying = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800)
 const nav = document.getElementById('nav'), main = document.getElementById('main')
 let cur = null
 function pane(k, cls) {
