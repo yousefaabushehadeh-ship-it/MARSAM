@@ -30,10 +30,11 @@ iframe{border:0;flex:1;width:100%;background:#fff}
 .note{font-size:12px;color:var(--mute);padding:0 16px 10px;text-align:center}
 @media (max-width:700px){header{gap:8px;padding:8px 12px}header .logo{height:36px}header p{display:none}header .t{min-width:0}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap;font-size:13px;padding:6px 12px}.note{font-size:11px}main{padding:8px}}
 @media (max-width:1000px){.all{grid-template-columns:1fr;grid-template-rows:none}.all .pane{height:80vh}.all .phone{grid-row:auto}main{overflow:auto;display:block}.one{height:calc(100dvh - 140px)}}
+body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padding:0}iframe.solo{width:100%;height:100%;border:0;display:block}
 #intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .5s}#intro.gone{opacity:0;pointer-events:none}#intro iframe{border:0;width:100%;height:100%;background:#fff}#intro button{position:absolute;bottom:max(20px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:inherit;font-weight:700;font-size:13px;border:1px solid #d9dcef;background:#fff;color:#272D9D;border-radius:999px;padding:6px 16px;cursor:pointer}
 </style>
 <script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>
-<div id="intro"><iframe src="intro.html?v=1795963267#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
+<div id="intro"><iframe src="intro.html?v=1795966451#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
 <header>
   <img class="logo" src="seed-media/almarsam-logo.png" alt="المرسم">
   <div class="t"><h1>سلس × المرسم</h1><p>نسخة تجربة كاملة: كل الشاشات شغّالة مع بعض بنفس المتصفح</p></div>
@@ -42,27 +43,31 @@ iframe{border:0;flex:1;width:100%;background:#fff}
 </header>
 <main id="main"><div class="boot"><img src="seed-media/almarsam-logo.png" alt=""><div>عم بجهّز المرسم…</div></div></main>
 <div class="note">نسخة تجربة: البيانات محفوظة بمتصفحك بس. رمز الدخول لأي رقم 123456 · مشرف 1234 · كاشير 2345 · نادل 3456 · مطبخ 4567</div>
-<script src="salas-server.js?v=1795963267"></script>
+<script src="salas-server.js?v=1795966451"></script>
 <script>
+const SOLO = window.SOLO || ''
+const PAGES = { client: 'customer.html', cashier: 'cashier.html', kitchen: 'kitchen.html', waiter: 'waiter.html', owner: 'owner.html' }
 const VIEWS = {
   all: { label: 'كل الشاشات' },
-  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1795963267&b=test&t=05', phone: true },
-  cashier: { label: 'الكاشير', src: 'staff.html?v=1795963267#/cashier' },
-  kitchen: { label: 'المطبخ', src: 'staff.html?v=1795963267#/kitchen' },
-  waiter: { label: 'النادل', src: 'staff.html?v=1795963267#/waiter' },
-  owner: { label: 'صاحب المحل', src: 'admin.html?v=1795963267', phone: true },
-  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1795963267#/' },
-  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1795963267#/display', hidden: true }
+  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1795966451&b=test&t=05', phone: true },
+  cashier: { label: 'الكاشير', src: 'staff.html?v=1795966451#/cashier' },
+  kitchen: { label: 'المطبخ', src: 'staff.html?v=1795966451#/kitchen' },
+  waiter: { label: 'النادل', src: 'staff.html?v=1795966451#/waiter' },
+  owner: { label: 'صاحب المحل', src: 'admin.html?v=1795966451', phone: true },
+  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1795966451#/' },
+  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1795966451#/display', hidden: true }
 }
-SALAS.introPlaying = true
-const intro = document.getElementById('intro'); const endIntro = () => { SALAS.introPlaying = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800)
+SALAS.introPlaying = !SOLO
+if (SOLO) { document.body.classList.add('solo-mode'); document.getElementById('intro').remove() }
+const intro = document.getElementById('intro'); const endIntro = () => { if (!intro) return; SALAS.introPlaying = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; if (intro) { document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800) }
 const nav = document.getElementById('nav'), main = document.getElementById('main')
 let cur = null
 function pane(k, cls) {
   const v = VIEWS[k]
-  return `<section class="pane ${cls || ''} ${v.phone ? 'phone' : ''}"><h2>${v.label}<a href="#${k}">افتح لحاله ↗</a></h2><iframe src="${v.src}" title="${v.label}" allow="clipboard-write"></iframe></section>`
+  return `<section class="pane ${cls || ''} ${v.phone ? 'phone' : ''}"><h2>${v.label}${PAGES[k] ? `<a href="${PAGES[k]}" target="_blank" rel="noopener">افتح لحاله ↗</a>` : ''}</h2><iframe src="${v.src}" title="${v.label}" allow="clipboard-write"></iframe></section>`
 }
 function show(k) {
+  if (SOLO) { k = SOLO; const v = VIEWS[k]; main.innerHTML = `<iframe class="solo" src="${v.src}" title="${v.label}" allow="clipboard-write"></iframe>`; document.title = v.label + ' · المرسم'; return }
   if (!VIEWS[k] || VIEWS[k].hidden) k = innerWidth < 1000 ? 'client' : 'all'
   cur = k
   nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k))
