@@ -3,7 +3,12 @@
   var w = window, H = null
   for (var i = 0; i < 6 && !H; i++) { try { if (w.SALAS) H = w.SALAS } catch (e) {} if (w === w.parent) break; w = w.parent }
   try { if (!H && window.SALAS) H = window.SALAS } catch (e) {}
-  if (!H) { var p = location.pathname.replace(/[^/]*$/, ''); location.replace(p + 'index.html'); return }
+  if (!H) {
+    // a screen opened on its own (a guest link the waiter opened in a new tab): open it inside its own page
+    var p = location.pathname.replace(/[^/]*$/, ''), f = location.pathname.slice(p.length)
+    var to = f === 'client.html' ? 'customer.html' + location.search.replace(/([?&])v=\d+&?/, '$1') : 'index.html'
+    location.replace(p + to); return
+  }
   var ROOT = H.root
   window.__salasSkipIntro = !!H.introPlaying
   function map(u) {

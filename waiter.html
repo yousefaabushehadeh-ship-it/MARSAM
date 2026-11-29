@@ -1,5 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سلس للمرسم</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سلس للمرسم</title>
 <link rel="icon" href="seed-media/almarsam-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -21,6 +20,7 @@ main{flex:1;min-height:0;padding:12px;display:flex;gap:12px}
 .pane h2{margin:0;font-size:13.5px;padding:7px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pane h2 small{color:var(--mute);font-weight:600}
 .pane h2 a{color:var(--blue);font-size:12px;text-decoration:none;font-weight:700}
+.newlink{margin-inline-start:auto;margin-inline-end:8px;font:inherit;font-size:11.5px;font-weight:700;border:0;border-radius:999px;padding:4px 10px;background:var(--blue);color:#fff;cursor:pointer}
 :root[data-theme="dark"] .pane h2 a{color:var(--lime)}
 iframe{border:0;flex:1;width:100%;background:#fff}
 .all{display:grid;grid-template-columns:400px 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;width:100%}
@@ -34,7 +34,7 @@ body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padd
 #intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .5s}#intro.gone{opacity:0;pointer-events:none}#intro iframe{border:0;width:100%;height:100%;background:#fff}#intro button{position:absolute;bottom:max(20px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:inherit;font-weight:700;font-size:13px;border:1px solid #d9dcef;background:#fff;color:#272D9D;border-radius:999px;padding:6px 16px;cursor:pointer}
 </style>
 <script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>
-<div id="intro"><iframe src="intro.html?v=1795966451#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
+<div id="intro"><iframe src="intro.html?v=1795981991#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
 <header>
   <img class="logo" src="seed-media/almarsam-logo.png" alt="المرسم">
   <div class="t"><h1>سلس × المرسم</h1><p>نسخة تجربة كاملة: كل الشاشات شغّالة مع بعض بنفس المتصفح</p></div>
@@ -44,19 +44,37 @@ body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padd
 <main id="main"><div class="boot"><img src="seed-media/almarsam-logo.png" alt=""><div>عم بجهّز المرسم…</div></div></main>
 <div class="note">نسخة تجربة: البيانات محفوظة بمتصفحك بس. رمز الدخول لأي رقم 123456 · مشرف 1234 · كاشير 2345 · نادل 3456 · مطبخ 4567</div>
 <script>window.SOLO='waiter'</script>
-<script src="salas-server.js?v=1795966451"></script>
+<script src="salas-server.js?v=1795981991"></script>
 <script>
 const SOLO = window.SOLO || ''
 const PAGES = { client: 'customer.html', cashier: 'cashier.html', kitchen: 'kitchen.html', waiter: 'waiter.html', owner: 'owner.html' }
 const VIEWS = {
   all: { label: 'كل الشاشات' },
-  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1795966451&b=test&t=05', phone: true },
-  cashier: { label: 'الكاشير', src: 'staff.html?v=1795966451#/cashier' },
-  kitchen: { label: 'المطبخ', src: 'staff.html?v=1795966451#/kitchen' },
-  waiter: { label: 'النادل', src: 'staff.html?v=1795966451#/waiter' },
-  owner: { label: 'صاحب المحل', src: 'admin.html?v=1795966451', phone: true },
-  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1795966451#/' },
-  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1795966451#/display', hidden: true }
+  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1795981991&b=test&t=05', phone: true },
+  cashier: { label: 'الكاشير', src: 'staff.html?v=1795981991#/cashier' },
+  kitchen: { label: 'المطبخ', src: 'staff.html?v=1795981991#/kitchen' },
+  waiter: { label: 'النادل', src: 'staff.html?v=1795981991#/waiter' },
+  owner: { label: 'صاحب المحل', src: 'admin.html?v=1795981991', phone: true },
+  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1795981991#/' },
+  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1795981991#/display', hidden: true }
+}
+// the guest's link carries the table's key, which changes after every closed check (see the waiter's screen)
+const CLIENT_BASE = VIEWS.client.src
+const qs = new URLSearchParams(location.search)
+if (SOLO === 'client' && qs.get('t')) VIEWS.client.src = CLIENT_BASE.replace(/b=[^&]*&t=\d+/, 'b=' + encodeURIComponent(qs.get('b') || 'test') + '&t=' + qs.get('t')) + (qs.get('k') ? '&k=' + encodeURIComponent(qs.get('k')) : '')
+let liveKey = null, paneKey = null
+async function tableKey() {
+  try {
+    const r = await SALAS.fetch('/api/staff/table-links', { headers: { Authorization: 'Bearer dev-staff-token' } }, '/api/staff/table-links')
+    const j = await r.json(); return (j.tables.find(x => x.table === '05') || {}).key || null
+  } catch (e) { return null }
+}
+function clientSrc(k) { return CLIENT_BASE + (k ? '&k=' + k : '') }
+async function syncKey() {
+  if (SOLO === 'client' && qs.get('t')) return
+  liveKey = await tableKey()
+  const a = document.querySelector('[data-pane=client] h2 a'); if (a) a.href = 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')
+  const nb = document.getElementById('newLink'); if (nb) nb.hidden = !liveKey || liveKey === paneKey
 }
 SALAS.introPlaying = !SOLO
 if (SOLO) { document.body.classList.add('solo-mode'); document.getElementById('intro').remove() }
@@ -65,10 +83,16 @@ const nav = document.getElementById('nav'), main = document.getElementById('main
 let cur = null
 function pane(k, cls) {
   const v = VIEWS[k]
-  return `<section class="pane ${cls || ''} ${v.phone ? 'phone' : ''}"><h2>${v.label}${PAGES[k] ? `<a href="${PAGES[k]}" target="_blank" rel="noopener">افتح لحاله ↗</a>` : ''}</h2><iframe src="${v.src}" title="${v.label}" allow="clipboard-write"></iframe></section>`
+  const client = k === 'client' && !SOLO
+  if (client) paneKey = liveKey
+  const src = client ? clientSrc(liveKey) : v.src
+  const href = client ? 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '') : PAGES[k]
+  const fresh = client ? `<button id="newLink" class="newlink" hidden onclick="reloadClient()" title="الطاولة انفتحت لزبائن جدد: افتح رابطها الجديد">رابط القعدة الجديدة ↻</button>` : ''
+  return `<section class="pane ${cls || ''} ${v.phone ? 'phone' : ''}" data-pane="${k}"><h2>${v.label}${fresh}${href ? `<a href="${href}" target="_blank" rel="noopener">افتح لحاله ↗</a>` : ''}</h2><iframe src="${src}" title="${v.label}" allow="clipboard-write"></iframe></section>`
 }
+function reloadClient() { const f = document.querySelector('[data-pane=client] iframe'); if (!f || !liveKey) return; paneKey = liveKey; f.src = clientSrc(liveKey); document.getElementById('newLink').hidden = true }
 function show(k) {
-  if (SOLO) { k = SOLO; const v = VIEWS[k]; main.innerHTML = `<iframe class="solo" src="${v.src}" title="${v.label}" allow="clipboard-write"></iframe>`; document.title = v.label + ' · المرسم'; return }
+  if (SOLO) { k = SOLO; const v = VIEWS[k]; const src = k === 'client' && !qs.get('t') ? clientSrc(liveKey) : v.src; main.innerHTML = `<iframe class="solo" src="${src}" title="${v.label}" allow="clipboard-write"></iframe>`; document.title = v.label + ' · المرسم'; return }
   if (!VIEWS[k] || VIEWS[k].hidden) k = innerWidth < 1000 ? 'client' : 'all'
   cur = k
   nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k))
@@ -76,8 +100,10 @@ function show(k) {
 }
 for (const [k, v] of Object.entries(VIEWS)) { if (v.hidden) continue; const b = document.createElement('button'); b.textContent = v.label; b.dataset.k = k; b.onclick = () => { location.hash = k }; nav.append(b) }
 addEventListener('hashchange', () => show(location.hash.slice(1)))
-document.getElementById('reset').onclick = async () => { if (!confirmReset()) return; await SALAS_START(true); show(cur) }
+document.getElementById('reset').onclick = async () => { if (!confirmReset()) return; await SALAS_START(true); await syncKey(); show(cur) }
 function confirmReset() { const b = document.getElementById('reset'); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'ابدأ من جديد'; return true } b.dataset.sure = 1; b.textContent = 'متأكد؟ اكبس كمان مرة'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'ابدأ من جديد' }, 4000); return false }
-SALAS_START(false).then(() => show(location.hash.slice(1))).catch(e => { main.innerHTML = '<div class="boot">صار خطأ بالتشغيل: ' + e.message + '</div>'; console.error(e) })
+SALAS.onChange(() => { void syncKey() })
+setInterval(() => { void syncKey() }, 4000)
+SALAS_START(false).then(syncKey).then(() => show(location.hash.slice(1))).catch(e => { main.innerHTML = '<div class="boot">صار خطأ بالتشغيل: ' + e.message + '</div>'; console.error(e) })
 </script>
 </html>
