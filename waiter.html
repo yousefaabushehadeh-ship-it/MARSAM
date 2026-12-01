@@ -34,7 +34,7 @@ body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padd
 #intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .5s}#intro.gone{opacity:0;pointer-events:none}#intro iframe{border:0;width:100%;height:100%;background:#fff}#intro button{position:absolute;bottom:max(20px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:inherit;font-weight:700;font-size:13px;border:1px solid #d9dcef;background:#fff;color:#272D9D;border-radius:999px;padding:6px 16px;cursor:pointer}
 </style>
 <script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>
-<div id="intro"><iframe src="intro.html?v=1795985707#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
+<div id="intro"><iframe src="intro.html?v=1796115895#splash" title="المرسم"></iframe><button id="skip">تخطّي</button></div>
 <header>
   <img class="logo" src="seed-media/almarsam-logo.png" alt="المرسم">
   <div class="t"><h1>سلس × المرسم</h1><p>نسخة تجربة كاملة: كل الشاشات شغّالة مع بعض بنفس المتصفح</p></div>
@@ -44,19 +44,19 @@ body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padd
 <main id="main"><div class="boot"><img src="seed-media/almarsam-logo.png" alt=""><div>عم بجهّز المرسم…</div></div></main>
 <div class="note">نسخة تجربة: البيانات محفوظة بمتصفحك بس. رمز الدخول لأي رقم 123456 · مشرف 1234 · كاشير 2345 · نادل 3456 · مطبخ 4567</div>
 <script>window.SOLO='waiter'</script>
-<script src="salas-server.js?v=1795985707"></script>
+<script src="salas-server.js?v=1796115895"></script>
 <script>
 const SOLO = window.SOLO || ''
 const PAGES = { client: 'customer.html', cashier: 'cashier.html', kitchen: 'kitchen.html', waiter: 'waiter.html', owner: 'owner.html' }
 const VIEWS = {
   all: { label: 'كل الشاشات' },
-  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1795985707&b=test&t=05', phone: true },
-  cashier: { label: 'الكاشير', src: 'staff.html?v=1795985707#/cashier' },
-  kitchen: { label: 'المطبخ', src: 'staff.html?v=1795985707#/kitchen' },
-  waiter: { label: 'النادل', src: 'staff.html?v=1795985707#/waiter' },
-  owner: { label: 'صاحب المحل', src: 'admin.html?v=1795985707', phone: true },
-  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1795985707#/' },
-  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1795985707#/display', hidden: true }
+  client: { label: 'الزبون (طاولة 5)', src: 'client.html?v=1796115895&b=test&t=05', phone: true },
+  cashier: { label: 'الكاشير', src: 'staff.html?v=1796115895#/cashier' },
+  kitchen: { label: 'المطبخ', src: 'staff.html?v=1796115895#/kitchen' },
+  waiter: { label: 'النادل', src: 'staff.html?v=1796115895#/waiter' },
+  owner: { label: 'صاحب المحل', src: 'admin.html?v=1796115895', phone: true },
+  staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1796115895#/' },
+  staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1796115895#/display', hidden: true }
 }
 // the guest's link carries the table's key, which changes after every closed check (see the waiter's screen)
 const CLIENT_BASE = VIEWS.client.src
