@@ -81,7 +81,9 @@ if (R) {
   document.querySelectorAll('header .logo, .boot img').forEach(i => { i.src = logo; i.alt = n })
   document.querySelector('header h1').textContent = 'سلس × ' + n
   const b = document.querySelector('.boot div'); if (b) b.textContent = 'عم بجهّز ' + n + '…'
-  const it = document.getElementById('intro'); if (it) it.remove()
+  // the restaurant's own animated intro (restaurants/intro.html) replaces Almarsam's
+  const it = document.querySelector('#intro iframe')
+  if (it) { it.src = 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) + '#splash'; it.title = n; it.parentNode.style.background = (R.intro && R.intro.colors && R.intro.colors.bg2) || '#111' }
   document.documentElement.style.setProperty('--blue', R.brand.accent)
 }
 </script>
@@ -92,9 +94,9 @@ for name in ['index', 'customer', 'cashier', 'kitchen', 'waiter', 'owner']:
     s = re.sub(r'(<script src="salas-server\.js\?v=\d+"></script>)', lambda m: (LOADER if LOADER not in s else '') + m.group(1), s, count=1)
     s = patch(s, '<main id="main">', BRANDING + '<main id="main">', name=f'{name} branding')
     # the intro is Almarsam's; with a restaurant it is gone, so do not wait for it
-    s = patch(s, "SALAS.introPlaying = !SOLO", "SALAS.introPlaying = !SOLO && !R", name=f'{name} intro')
-    s = patch(s, "const intro = document.getElementById('intro'); const endIntro",
-              "const intro = document.getElementById('intro'); const endIntro", name=f'{name} intro2')
+    # a tab that replays the restaurant's intro
+    s = patch(s, "// the guest's link carries the table's key",
+              "if (R) VIEWS.intro = { label: 'الأنميشن', src: 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) }\n// the guest's link carries the table's key", name=f'{name} intro tab')
     # keep ?r= on the "open alone" links
     s = patch(s, "a.href = 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')",
               "a.href = withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))", name=f'{name} link1')

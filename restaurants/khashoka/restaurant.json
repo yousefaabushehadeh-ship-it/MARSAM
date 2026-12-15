@@ -1006,5 +1006,27 @@
     }
    ]
   }
- ]
+ ],
+ "intro": {
+  "style": "warm",
+  "motif": "steam",
+  "colors": {
+   "bg1": "#A86A33",
+   "bg2": "#3A2212",
+   "accent": "#F2C66D",
+   "disc": "#8A5A2B",
+   "ink": "#FFF8EC",
+   "soft": "rgba(255,248,236,.75)"
+  },
+  "featured": [
+   "mansaf_meal_national_dish",
+   "hummus_khashoka_signature",
+   "falafel",
+   "musakhan_rolls",
+   "fattoush",
+   "kunafa"
+  ],
+  "line": "السفرة اللي بتلمّ: منسف وحمص وفلافل ومناقيش",
+  "mark": "خ"
+ }
 }

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سلس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@500;700&display=swap">
+<script>
+// The restaurant's intro, built from restaurants/<slug>/data.js (window.SALAS_RESTAURANT.intro).
+// restaurants/intro.html?r=<slug>          on its own, with a replay button
+// restaurants/intro.html?r=<slug>#splash   inside index.html, plays once
+(function () { var r = new URLSearchParams(location.search).get('r'); if (r && /^[a-z0-9-]+$/.test(r)) document.write('<script src="' + r + '/data.js"><\/script>') })()
+</script>
+<style>
+:root{--bg1:#222;--bg2:#000;--ink:#fff;--accent:#c9a45c;--soft:rgba(255,255,255,.7);--card:rgba(255,255,255,.1);--title:"Cairo",Tahoma,sans-serif;--latin:"Montserrat",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 40%,var(--bg1),var(--bg2));color:var(--ink);font-family:"Cairo",Tahoma,sans-serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+#motif{position:absolute;inset:0;width:100%;height:100%}
+.center{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:min(92vw,900px)}
+#badge{width:clamp(110px,19vmin,190px);height:auto;overflow:visible}
+#badge .ring{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:760;stroke-dashoffset:760}
+#badge .disc{transform-origin:120px 120px;transform:scale(0)}
+#badge text{opacity:0}
+h1{font-family:var(--title);font-weight:900;font-size:clamp(40px,10vmin,104px);line-height:1.05;margin:.25em 0 0;clip-path:inset(0 0 0 100%);letter-spacing:0}
+.latin{font-family:var(--latin);font-weight:700;letter-spacing:.5em;font-size:clamp(11px,1.9vmin,17px);color:var(--accent);opacity:0;margin-top:.6em;padding-inline-start:.5em;text-transform:uppercase}
+.tag{font-size:clamp(15px,2.6vmin,24px);color:var(--soft);opacity:0;transform:translateY(16px);margin-top:.5em}
+#dishes{position:absolute;inset:0;pointer-events:none}
+.dish{position:absolute;left:50%;top:47%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);opacity:0}
+.dish .ph{width:100%;height:100%;border-radius:50%;background:var(--card) center/cover no-repeat;border:3px solid var(--accent);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.dish .lb{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);white-space:nowrap;font-weight:800;font-size:clamp(11px,1.7vmin,15px);background:var(--accent);color:var(--bg2);border-radius:999px;padding:3px 12px}
+.dish.card .ph{border-radius:18px;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-family:var(--title);font-size:clamp(12px,1.9vmin,17px);font-weight:700;line-height:1.35;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));backdrop-filter:blur(2px)}
+.foot{position:absolute;bottom:5vh;left:0;right:0;text-align:center;font-size:clamp(12px,1.8vmin,15px);color:var(--soft);opacity:0;letter-spacing:.04em}
+.foot b{color:var(--ink)}
+#replay{position:absolute;top:16px;left:16px;font:700 14px "Cairo",sans-serif;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;opacity:.8}
+body.splash #replay{display:none}
+#none{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:18px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+/* style: elegant (slow, serif, thin gold) */
+body.elegant{--title:"Playfair Display","Cairo",serif}
+body.elegant h1{font-weight:700}
+body.elegant .dish .ph{border-width:1.5px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="motif" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+  <div id="dishes"></div>
+  <div class="center">
+    <svg id="badge" viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="disc" cx="120" cy="120" r="104"/>
+      <circle class="ring" cx="120" cy="120" r="116" transform="rotate(-90 120 120)"/>
+      <text x="120" y="138" text-anchor="middle" font-weight="900" font-size="64"></text>
+    </svg>
+    <h1 id="name"></h1>
+    <div class="latin" id="latin"></div>
+    <div class="tag" id="tag"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <button id="replay">إعادة</button>
+  <div id="none">افتح الصفحة مع ?r= واسم المطعم</div>
+</div>
+<script>
+const R = window.SALAS_RESTAURANT
+const splash = location.hash === '#splash'
+if (splash) document.body.classList.add('splash')
+if (!R) { document.getElementById('none').style.display = 'flex' } else run()
+
+function run() {
+  const I = R.intro || {}
+  const css = document.documentElement.style
+  const colors = I.colors || {}
+  css.setProperty('--bg1', colors.bg1 || R.brand.accent)
+  css.setProperty('--bg2', colors.bg2 || '#111')
+  css.setProperty('--ink', colors.ink || '#fff')
+  css.setProperty('--accent', colors.accent || '#f2c66d')
+  css.setProperty('--soft', colors.soft || 'rgba(255,255,255,.72)')
+  document.body.classList.add(I.style || 'warm')
+  document.title = R.brand.nameAr + ' · سلس'
+  const nameAr = R.brand.nameAr
+  document.getElementById('name').textContent = nameAr
+  document.getElementById('latin').textContent = R.brand.nameEn
+  document.getElementById('tag').textContent = I.line || R.brand.taglineAr || ''
+  document.getElementById('foot').innerHTML = (I.footer || 'منيو {name} على <b>سلس</b>').replace('{name}', nameAr)
+  const disc = document.querySelector('#badge .disc'), btxt = document.querySelector('#badge text')
+  disc.setAttribute('fill', colors.disc || R.brand.accent)
+  btxt.setAttribute('fill', colors.ink || '#fff')
+  btxt.textContent = I.mark || [...nameAr.replace(/^ال(?=\S{2})/, '')][0]
+
+  // featured dishes from the menu (by id), with photo when the menu has one
+  const items = R.menu.categories.flatMap(c => c.items)
+  const pick = (I.featured || []).map(id => items.find(i => i.id === id)).filter(Boolean)
+  const feat = (pick.length ? pick : items.filter(i => i.image).slice(0, 5)).slice(0, 6)
+  const box = document.getElementById('dishes'); box.innerHTML = ''
+  const n = feat.length, vmin = Math.min(innerWidth, innerHeight)
+  const rad = Math.min(innerWidth * 0.40, vmin * 0.62), d = Math.round(Math.max(78, Math.min(160, vmin * 0.17)))
+  const els = feat.map((it, k) => {
+    const el = document.createElement('div'); el.className = 'dish' + (it.image ? '' : ' card')
+    el.style.setProperty('--d', (it.image ? d : Math.round(d * 1.15)) + 'px')
+    const ph = document.createElement('div'); ph.className = 'ph'
+    if (it.image) ph.style.backgroundImage = `url("${it.image}")`; else ph.textContent = it.ar
+    const lb = document.createElement('div'); lb.className = 'lb'; lb.textContent = it.image ? `${it.ar} · ${fmt(it.price)}` : fmt(it.price)
+    el.append(ph, lb); box.append(el)
+    // spread on an arc above and around the name, never on top of it
+    const a = (Math.PI * (0.92 + 1.16 * (n === 1 ? 0.5 : k / (n - 1))))
+    return { el, x: Math.cos(a) * rad, y: Math.sin(a) * vmin * 0.30 - vmin * 0.02 }
+  })
+
+  drawMotif(I.motif || 'dots')
+  const A = (el, kf, o) => el.animate(kf, { fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)', ...o })
+  const slow = I.style === 'elegant' ? 1.15 : 1
+  const t = ms => ms * slow
+  A(document.getElementById('motif'), [{ opacity: 0 }, { opacity: 1 }], { duration: t(900) })
+  A(document.querySelector('#badge .ring'), [{ strokeDashoffset: 760 }, { strokeDashoffset: 0 }], { delay: t(150), duration: t(1000), easing: 'ease-in-out' })
+  A(disc, [{ transform: 'scale(0)' }, { transform: 'scale(1.08)', offset: .7 }, { transform: 'scale(1)' }], { delay: t(700), duration: t(600) })
+  A(btxt, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: t(1050), duration: t(450) })
+  A(document.getElementById('name'), [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: t(1250), duration: t(900), easing: 'cubic-bezier(.6,0,.2,1)' })
+  A(document.getElementById('latin'), [{ opacity: 0, letterSpacing: '1.2em' }, { opacity: 1, letterSpacing: '.5em' }], { delay: t(1700), duration: t(900) })
+  els.forEach((e, k) => A(e.el, [
+    { opacity: 0, transform: 'translate(0,0) scale(.2) rotate(-25deg)' },
+    { opacity: 1, transform: `translate(${e.x}px,${e.y}px) scale(1.06) rotate(0)`, offset: .75 },
+    { opacity: 1, transform: `translate(${e.x}px,${e.y}px) scale(1)` }
+  ], { delay: t(2000 + k * 220), duration: t(900) }))
+  els.forEach((e, k) => A(e.el.querySelector('.ph'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }], { delay: t(3000 + k * 220), duration: 1600, iterations: Infinity, easing: 'ease-in-out', fill: 'none' }))
+  A(document.getElementById('tag'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { delay: t(3100), duration: t(700) })
+  A(document.getElementById('foot'), [{ opacity: 0 }, { opacity: 1 }], { delay: t(3700), duration: t(700) })
+  if (splash) A(document.getElementById('stage'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }], { delay: 5300, duration: 450, easing: 'ease-in' })
+}
+
+function fmt(p) { return (Math.round(p * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + ' د.أ' }
+
+function drawMotif(kind) {
+  const s = document.getElementById('motif'); s.innerHTML = ''
+  const NS = 'http://www.w3.org/2000/svg', add = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); s.append(e); return e }
+  const ac = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  if (kind === 'steam') {
+    // warm kitchen: steam ribbons rising from the bottom, sesame seeds drifting
+    for (let i = 0; i < 9; i++) {
+      const x = 120 + i * 170 + rnd() * 60
+      const p = add('path', { d: `M${x} 1060 C ${x - 60} 880, ${x + 60} 760, ${x} 600 S ${x - 50} 380, ${x + 10} 220`, fill: 'none', stroke: ac, 'stroke-width': 6 + rnd() * 6, 'stroke-linecap': 'round', opacity: .14 + rnd() * .12, 'stroke-dasharray': '900', 'stroke-dashoffset': '900' })
+      p.animate([{ strokeDashoffset: 900, transform: 'translateY(0)' }, { strokeDashoffset: 0, transform: 'translateY(-120px)' }], { duration: 3800 + rnd() * 1800, delay: rnd() * 900, iterations: Infinity, easing: 'ease-out' })
+    }
+    for (let i = 0; i < 46; i++) {
+      const e = add('ellipse', { cx: rnd() * 1600, cy: rnd() * 1000, rx: 5, ry: 9, fill: ac, opacity: .2 + rnd() * .25, transform: `rotate(${rnd() * 180})` })
+      e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'
+      e.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${(rnd() - .5) * 80}px,${-60 - rnd() * 90}px) rotate(${rnd() * 360}deg)` }], { duration: 4000 + rnd() * 3000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    }
+  } else if (kind === 'deco') {
+    // brasserie: thin gold art-deco fan behind the name and slow sweeping lines
+    for (let i = 0; i < 19; i++) {
+      const a = Math.PI * (1.05 + i * 0.05)
+      const l = add('line', { x1: 800, y1: 470, x2: 800 + Math.cos(a) * 900, y2: 470 + Math.sin(a) * 900, stroke: ac, 'stroke-width': 1.3, opacity: .35 })
+      l.animate([{ opacity: 0, strokeDasharray: '0 1000' }, { opacity: .35, strokeDasharray: '1000 0' }], { delay: 120 + i * 45, duration: 1400, fill: 'forwards', easing: 'ease-out' })
+    }
+    for (let r = 230; r <= 470; r += 80) {
+      const c = add('circle', { cx: 800, cy: 470, r, fill: 'none', stroke: ac, 'stroke-width': 1, opacity: .28 })
+      c.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: .28, transform: 'scale(1)' }], { delay: 400 + r, duration: 1600, fill: 'forwards', easing: 'ease-out' })
+      c.style.transformOrigin = '800px 470px'
+    }
+    for (let i = 0; i < 4; i++) {
+      const y = 140 + i * 240
+      const l = add('line', { x1: -200, y1: y, x2: 1800, y2: y - 120, stroke: ac, 'stroke-width': .8, opacity: .18 })
+      l.animate([{ transform: 'translateX(-260px)' }, { transform: 'translateX(260px)' }], { duration: 9000 + i * 1500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    }
+  } else {
+    for (let i = 0; i < 40; i++) {
+      const c = add('circle', { cx: rnd() * 1600, cy: rnd() * 1000, r: 2 + rnd() * 6, fill: ac, opacity: .15 + rnd() * .25 })
+      c.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-40 - rnd() * 80}px)` }], { duration: 3000 + rnd() * 3000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    }
+  }
+}
+
+document.getElementById('replay').onclick = () => { document.getAnimations().forEach(a => a.cancel()); run() }
+</script>
+</body>
+</html>

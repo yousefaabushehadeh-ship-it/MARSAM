@@ -53,7 +53,9 @@ if (R) {
   document.querySelectorAll('header .logo, .boot img').forEach(i => { i.src = logo; i.alt = n })
   document.querySelector('header h1').textContent = 'سلس × ' + n
   const b = document.querySelector('.boot div'); if (b) b.textContent = 'عم بجهّز ' + n + '…'
-  const it = document.getElementById('intro'); if (it) it.remove()
+  // the restaurant's own animated intro (restaurants/intro.html) replaces Almarsam's
+  const it = document.querySelector('#intro iframe')
+  if (it) { it.src = 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) + '#splash'; it.title = n; it.parentNode.style.background = (R.intro && R.intro.colors && R.intro.colors.bg2) || '#111' }
   document.documentElement.style.setProperty('--blue', R.brand.accent)
 }
 </script>
@@ -75,6 +77,7 @@ const VIEWS = {
   staff: { label: 'كل شاشات الموظفين', src: 'staff.html?v=1796227593#/' },
   staffhome: { label: 'شاشة الزبون عند الكاشير', src: 'staff.html?v=1796227593#/display', hidden: true }
 }
+if (R) VIEWS.intro = { label: 'الأنميشن', src: 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) }
 // the guest's link carries the table's key, which changes after every closed check (see the waiter's screen)
 const CLIENT_BASE = VIEWS.client.src
 const qs = new URLSearchParams(location.search)
@@ -93,7 +96,7 @@ async function syncKey() {
   const a = document.querySelector('[data-pane=client] h2 a'); if (a) a.href = withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))
   const nb = document.getElementById('newLink'); if (nb) nb.hidden = !liveKey || liveKey === paneKey
 }
-SALAS.introPlaying = !SOLO && !R
+SALAS.introPlaying = !SOLO
 if (SOLO) { document.body.classList.add('solo-mode'); document.getElementById('intro').remove() }
 const intro = document.getElementById('intro'); const endIntro = () => { if (!intro) return; SALAS.introPlaying = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; if (intro) { document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800) }
 const nav = document.getElementById('nav'), main = document.getElementById('main')

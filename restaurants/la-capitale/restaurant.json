@@ -665,5 +665,26 @@
     }
    ]
   }
- ]
+ ],
+ "intro": {
+  "style": "elegant",
+  "motif": "deco",
+  "colors": {
+   "bg1": "#24324F",
+   "bg2": "#0B111E",
+   "accent": "#C9A45C",
+   "disc": "#1F2A44",
+   "ink": "#F6F1E6",
+   "soft": "rgba(246,241,230,.72)"
+  },
+  "featured": [
+   "foie_gras_roti",
+   "bouillabaisse",
+   "steak_frites",
+   "confit_de_canard",
+   "homard_grille"
+  ],
+  "line": "براسري فرنسية بفندق الفورسيزنز، عمّان",
+  "mark": "LC"
+ }
 }
