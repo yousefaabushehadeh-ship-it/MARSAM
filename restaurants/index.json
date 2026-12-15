@@ -1,0 +1,24 @@
+{
+ "restaurants": [
+  {
+   "slug": "khashoka",
+   "nameAr": "خاشوكة",
+   "nameEn": "Khashoka",
+   "tier": "ordinary",
+   "city": "Amman",
+   "gathered": "2026-12-15",
+   "items": 127,
+   "link": "index.html?r=khashoka"
+  },
+  {
+   "slug": "la-capitale",
+   "nameAr": "لا كابيتال",
+   "nameEn": "La Capitale",
+   "tier": "upscale",
+   "city": "Amman",
+   "gathered": "2026-12-15",
+   "items": 42,
+   "link": "index.html?r=la-capitale"
+  }
+ ]
+}

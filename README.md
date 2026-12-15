@@ -11,3 +11,8 @@ https://claude.ai/artifact/F4Se5fa91VKu8NTmUfKUHm
 - بناء التطبيقات: من salas-unified، VITE_DEMO=1، `npx vite build --base ./ --outDir <build>/<App>` لـ Client/Staff/Admin، ثم `python3 assemble.py`.
 - تعديل واحد على كود الموحّدة (بنسخة العمل فقط): Client/src/components/menu/pages.tsx السطر 149 تبويبات "المشروبات / الأكل والحلويات" بدل "القهوة / الحلويات".
 - مش موجود بالديمو: صانع المجسّم من الصور (photo3d، 17 ميجا)، الفيلم banner.mp4.
+
+## نسخ المطاعم (2026-12-15)
+
+نفس النسخة بتفتح لأي مطعم بالرابط `index.html?r=<slug>`: هويته ومنيوه وفرعه، وبياناته بالمتصفح لحالها.
+المطاعم الجاهزة وطريقة إضافة مطعم جديد كل يوم: [restaurants/README.md](restaurants/README.md).

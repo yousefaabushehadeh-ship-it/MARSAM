@@ -41,9 +41,26 @@ body.solo-mode header,body.solo-mode .note{display:none}body.solo-mode main{padd
   <nav id="nav"></nav>
   <div class="tools"><button id="reset" title="يرجّع كل إشي لأول مرة">ابدأ من جديد</button></div>
 </header>
+<script>
+// ?r=<slug>: show the restaurant's name and logo on this page, keep ?r= on every link
+const R = window.SALAS_RESTAURANT
+const RQ = R ? 'r=' + encodeURIComponent(R.slug) : ''
+const withR = u => !RQ ? u : u.replace(/^([^#?]*)(\?[^#]*)?(#.*)?$/, (m, a, q, h) => a + (q ? q + '&' : '?') + RQ + (h || ''))
+if (R) {
+  const n = R.brand.nameAr, logo = R.emblem
+  document.title = 'سلس × ' + n
+  document.querySelector('link[rel=icon]').href = logo
+  document.querySelectorAll('header .logo, .boot img').forEach(i => { i.src = logo; i.alt = n })
+  document.querySelector('header h1').textContent = 'سلس × ' + n
+  const b = document.querySelector('.boot div'); if (b) b.textContent = 'عم بجهّز ' + n + '…'
+  const it = document.getElementById('intro'); if (it) it.remove()
+  document.documentElement.style.setProperty('--blue', R.brand.accent)
+}
+</script>
 <main id="main"><div class="boot"><img src="seed-media/almarsam-logo.png" alt=""><div>عم بجهّز المرسم…</div></div></main>
 <div class="note">نسخة تجربة: البيانات محفوظة بمتصفحك بس. رمز الدخول لأي رقم 123456 · مشرف 1234 · كاشير 2345 · نادل 3456 · مطبخ 4567</div>
 <script>window.SOLO='waiter'</script>
+<script>(function(){var r=new URLSearchParams(location.search).get("r");if(r&&/^[a-z0-9-]+$/.test(r))document.write('<script src="restaurants/'+r+'/data.js"><\/script>')})()</script>
 <script src="salas-server.js?v=1796227593"></script>
 <script>
 const SOLO = window.SOLO || ''
@@ -73,10 +90,10 @@ function clientSrc(k) { return CLIENT_BASE + (k ? '&k=' + k : '') }
 async function syncKey() {
   if (SOLO === 'client' && qs.get('t')) return
   liveKey = await tableKey()
-  const a = document.querySelector('[data-pane=client] h2 a'); if (a) a.href = 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')
+  const a = document.querySelector('[data-pane=client] h2 a'); if (a) a.href = withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))
   const nb = document.getElementById('newLink'); if (nb) nb.hidden = !liveKey || liveKey === paneKey
 }
-SALAS.introPlaying = !SOLO
+SALAS.introPlaying = !SOLO && !R
 if (SOLO) { document.body.classList.add('solo-mode'); document.getElementById('intro').remove() }
 const intro = document.getElementById('intro'); const endIntro = () => { if (!intro) return; SALAS.introPlaying = false; intro.classList.add('gone'); setTimeout(() => intro.remove(), 600) }; if (intro) { document.getElementById('skip').onclick = endIntro; setTimeout(endIntro, 5800) }
 const nav = document.getElementById('nav'), main = document.getElementById('main')
@@ -86,13 +103,13 @@ function pane(k, cls) {
   const client = k === 'client' && !SOLO
   if (client) paneKey = liveKey
   const src = client ? clientSrc(liveKey) : v.src
-  const href = client ? 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '') : PAGES[k]
+  const href = client ? withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')) : (PAGES[k] && withR(PAGES[k]))
   const fresh = client ? `<button id="newLink" class="newlink" hidden onclick="reloadClient()" title="الطاولة انفتحت لزبائن جدد: افتح رابطها الجديد">رابط القعدة الجديدة ↻</button>` : ''
   return `<section class="pane ${cls || ''} ${v.phone ? 'phone' : ''}" data-pane="${k}"><h2>${v.label}${fresh}${href ? `<a href="${href}" target="_blank" rel="noopener">افتح لحاله ↗</a>` : ''}</h2><iframe src="${src}" title="${v.label}" allow="clipboard-write"></iframe></section>`
 }
 function reloadClient() { const f = document.querySelector('[data-pane=client] iframe'); if (!f || !liveKey) return; paneKey = liveKey; f.src = clientSrc(liveKey); document.getElementById('newLink').hidden = true }
 function show(k) {
-  if (SOLO) { k = SOLO; const v = VIEWS[k]; const src = k === 'client' && !qs.get('t') ? clientSrc(liveKey) : v.src; main.innerHTML = `<iframe class="solo" src="${src}" title="${v.label}" allow="clipboard-write"></iframe>`; document.title = v.label + ' · المرسم'; return }
+  if (SOLO) { k = SOLO; const v = VIEWS[k]; const src = k === 'client' && !qs.get('t') ? clientSrc(liveKey) : v.src; main.innerHTML = `<iframe class="solo" src="${src}" title="${v.label}" allow="clipboard-write"></iframe>`; document.title = v.label + ' · ' + (R ? R.brand.nameAr : 'المرسم'); return }
   if (!VIEWS[k] || VIEWS[k].hidden) k = innerWidth < 1000 ? 'client' : 'all'
   cur = k
   nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k))

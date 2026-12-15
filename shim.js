@@ -10,6 +10,13 @@
     location.replace(p + to); return
   }
   var ROOT = H.root
+  if (H.restaurant && !Storage.prototype.__salasNs) {
+    var NSP = H.restaurant + ':', SP = Storage.prototype, g = SP.getItem, st = SP.setItem, rm = SP.removeItem
+    SP.__salasNs = 1
+    SP.getItem = function (k) { return this === window.localStorage ? g.call(this, NSP + k) : g.call(this, k) }
+    SP.setItem = function (k, v) { return this === window.localStorage ? st.call(this, NSP + k, v) : st.call(this, k, v) }
+    SP.removeItem = function (k) { return this === window.localStorage ? rm.call(this, NSP + k) : rm.call(this, k) }
+  }
   window.__salasSkipIntro = !!H.introPlaying
   function map(u) {
     if (typeof u !== 'string' || u.charAt(0) !== '/' || u.charAt(1) === '/') return u

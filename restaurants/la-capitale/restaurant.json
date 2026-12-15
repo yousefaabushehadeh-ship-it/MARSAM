@@ -1,0 +1,669 @@
+{
+ "slug": "la-capitale",
+ "tier": "upscale",
+ "gathered": "2026-12-15",
+ "nameAr": "لا كابيتال",
+ "nameEn": "La Capitale",
+ "taglineAr": "براسري فرنسية، فورسيزنز عمّان",
+ "taglineEn": "French brasserie, Four Seasons Amman",
+ "city": "Amman",
+ "branchAr": "لا كابيتال - فورسيزنز عمّان",
+ "branchEn": "La Capitale - Four Seasons Amman",
+ "accent": "#1F2A44",
+ "accentNote": "لون من اختياري",
+ "hero": "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-1.jpg?height=500&width=850",
+ "gallery": [
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-1.jpg?height=500&width=850",
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-2.jpg?height=500&width=850",
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-3.jpg?height=500&width=850",
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-4.jpg?height=500&width=850",
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-5.jpg?height=500&width=850",
+  "https://eatapp.co/amman-restaurants/images/la-capitale-5th-circle-al-kindi-street-restaurant-6.jpg?height=500&width=850"
+ ],
+ "links": {
+  "website": "https://fourseasons.com/amman/dining/restaurants/la-capitale",
+  "menu": "https://www.fourseasons.com/amman/dining/restaurants/la-capitale/lunch-and-dinner"
+ },
+ "sources": [
+  {
+   "what": "menu items, prices (JOD, before service charge and tax), ingredient and allergen marks",
+   "url": "https://www.fourseasons.com/amman/dining/restaurants/la-capitale/lunch-and-dinner",
+   "read": "2026-12-15"
+  },
+  {
+   "what": "restaurant photos (6, not tied to dishes)",
+   "url": "https://eatapp.co/la-capitale-5th-circle-al-kindi-street",
+   "read": "2026-12-15"
+  }
+ ],
+ "photos": "The restaurant photos are hot-linked from eatapp.co for demo use only. The official menu page has no dish photos, so menu items have none.",
+ "missing": [
+  "No dish photos on any public page we read",
+  "Drinks menu not read (the official page read is lunch and dinner food only)",
+  "Arabic names and short descriptions are our own translation of the official English/French menu",
+  "Seafood, shellfish and alcohol marks from the menu are kept in each item's marks field; the app has no allergen ids for them",
+  "Prices on the menu exclude service charge and taxes",
+  "Logo not copied; the app shows a generated name badge",
+  "The menu's N mark means nuts in general; the app records it as tree nuts"
+ ],
+ "categories": [
+  {
+   "id": "salads",
+   "en": "Salads",
+   "ar": "السلطات",
+   "kind": "food",
+   "items": [
+    {
+     "id": "salade_du_jardin",
+     "en": "Salade du Jardin",
+     "ar": "سلطة الحديقة",
+     "price": 12,
+     "al": [
+      "vegan"
+     ],
+     "dEn": "Greens, seasonal vegetables, tarragon-mustard dressing (add chicken 5, salmon 12 or shrimp 10)",
+     "dAr": "خضار ورقية وخضار الموسم مع صلصة الطرخون والخردل",
+     "marks": "VE"
+    },
+    {
+     "id": "salade_d_endives",
+     "en": "Salade d'Endives",
+     "ar": "سلطة الهندباء",
+     "price": 15,
+     "al": [
+      "treenuts",
+      "gluten",
+      "dairy",
+      "vegetarian"
+     ],
+     "dEn": "Endive, fruit, parmesan, pecans, croutons",
+     "dAr": "هندباء وفواكه وبارميزان وجوز البقان وخبز محمص",
+     "marks": "N G V D"
+    },
+    {
+     "id": "apulia_burrata",
+     "en": "Apulia Burrata",
+     "ar": "بوراتا أبوليا",
+     "price": 17,
+     "al": [
+      "treenuts",
+      "eggs",
+      "dairy",
+      "gluten",
+      "vegetarian"
+     ],
+     "dEn": "Burrata, arugula, tomato, pesto, olives, pine nuts",
+     "dAr": "بوراتا وجرجير وبندورة وبيستو وزيتون وصنوبر",
+     "marks": "N E D G V"
+    },
+    {
+     "id": "salade_de_haricots_verts",
+     "en": "Salade de Haricots Verts",
+     "ar": "سلطة الفاصوليا الخضراء",
+     "price": 18,
+     "al": [
+      "dairy",
+      "treenuts",
+      "vegetarian"
+     ],
+     "dEn": "Green beans, baby potatoes, Comté, hazelnuts, truffle vinaigrette (add truffle 9)",
+     "dAr": "فاصوليا خضراء وبطاطا صغيرة وجبنة كونتيه وبندق وصلصة الكمأة",
+     "marks": "D N V"
+    },
+    {
+     "id": "salade_de_canard",
+     "en": "Salade de Canard",
+     "ar": "سلطة البط",
+     "price": 19,
+     "al": [
+      "treenuts",
+      "gluten"
+     ],
+     "dEn": "Smoked duck, greens, walnuts, fruit, cherry vinaigrette",
+     "dAr": "بط مدخن وخضار ورقية وجوز وفواكه وصلصة الكرز",
+     "marks": "N G"
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "en": "Cold Starters",
+   "ar": "مقبلات باردة",
+   "kind": "food",
+   "items": [
+    {
+     "id": "tartare_de_boeuf",
+     "en": "Tartare de Boeuf",
+     "ar": "تارتار لحم البقر",
+     "price": 15,
+     "al": [
+      "eggs",
+      "gluten"
+     ],
+     "dEn": "Raw beef, shallots, sourdough, fries, tartare sauce",
+     "dAr": "لحم بقر نيء وكراث أندلسي وخبز العجين المخمر وبطاطا وصلصة التارتار",
+     "marks": "E G SF"
+    },
+    {
+     "id": "tartare_de_saumon",
+     "en": "Tartare de Saumon",
+     "ar": "تارتار السلمون",
+     "price": 16,
+     "al": [
+      "gluten"
+     ],
+     "dEn": "Salmon, avocado, lemon gel, taro chips, chili dressing",
+     "dAr": "سلمون وأفوكادو وجل الليمون ورقائق القلقاس وصلصة الفلفل",
+     "marks": "SF G"
+    },
+    {
+     "id": "carpaccio_de_boeuf",
+     "en": "Carpaccio de Boeuf",
+     "ar": "كارباتشيو لحم البقر",
+     "price": 18,
+     "al": [
+      "treenuts",
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Sliced beef, mushroom chips, arugula, pesto, parmesan, capers (add truffle 9)",
+     "dAr": "شرائح لحم بقر رقيقة ورقائق فطر وجرجير وبيستو وبارميزان وكبر",
+     "marks": "N D G"
+    },
+    {
+     "id": "huitres",
+     "en": "Huîtres",
+     "ar": "محار",
+     "price": 49,
+     "al": [],
+     "dEn": "Oysters, lemon, mignonette",
+     "dAr": "محار مع ليمون وصلصة المينيونيت",
+     "marks": "SH"
+    },
+    {
+     "id": "carpaccio_de_crevettes",
+     "en": "Carpaccio de Crevettes",
+     "ar": "كارباتشيو الجمبري",
+     "price": 19,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Shrimp, radish, dill sriracha aioli, lime",
+     "dAr": "جمبري وفجل وأيولي الشبت والسريراتشا وليمون أخضر",
+     "marks": "SF D"
+    }
+   ]
+  },
+  {
+   "id": "hot",
+   "en": "Hot Starters",
+   "ar": "مقبلات ساخنة",
+   "kind": "food",
+   "items": [
+    {
+     "id": "soupe_gratinee_a_l_oignon",
+     "en": "Soupe Gratinée à l'Oignon",
+     "ar": "شوربة البصل الفرنسية",
+     "price": 10,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Onion soup, baguette, Gruyère",
+     "dAr": "شوربة بصل مع باغيت وجبنة غرويير",
+     "marks": "D G A"
+    },
+    {
+     "id": "escargots",
+     "en": "Escargots",
+     "ar": "حلزون إسكارغو",
+     "price": 15,
+     "al": [
+      "dairy",
+      "gluten",
+      "treenuts"
+     ],
+     "dEn": "Snails, garlic herb butter, sourdough",
+     "dAr": "حلزون بزبدة الثوم والأعشاب مع خبز العجين المخمر",
+     "marks": "D G N SF"
+    },
+    {
+     "id": "foie_gras_roti",
+     "en": "Foie Gras Rôti",
+     "ar": "فوا غرا محمّر",
+     "price": 37,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Seared duck liver, seasonal fruit, citrus sauce, brioche",
+     "dAr": "كبدة بط محمّرة مع فواكه الموسم وصلصة الحمضيات وبريوش",
+     "marks": "D G"
+    },
+    {
+     "id": "vol_au_vent",
+     "en": "Vol au Vent",
+     "ar": "فول أو فان",
+     "price": 16,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Puff pastry, chicken and mushroom cream, parmesan",
+     "dAr": "عجينة منفوخة بكريمة الدجاج والفطر وبارميزان",
+     "marks": "D G"
+    }
+   ]
+  },
+  {
+   "id": "seafood",
+   "en": "Seafood",
+   "ar": "ثمار البحر",
+   "kind": "food",
+   "items": [
+    {
+     "id": "calamars_frits",
+     "en": "Calamars Frits",
+     "ar": "كاليماري مقلي",
+     "price": 19,
+     "al": [
+      "eggs",
+      "gluten",
+      "dairy"
+     ],
+     "dEn": "Fried squid, lemon, ravigote sauce",
+     "dAr": "حبار مقلي مع ليمون وصلصة رافيغوت",
+     "marks": "SH E G D"
+    },
+    {
+     "id": "saumon_fume_maison",
+     "en": "Saumon Fumé Maison",
+     "ar": "سلمون مدخن على طريقة البيت",
+     "price": 21,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "House-smoked salmon, dill, capers, sour cream, sourdough",
+     "dAr": "سلمون مدخن بالبيت مع شبت وكبر وكريمة حامضة وخبز",
+     "marks": "D SF G"
+    },
+    {
+     "id": "crevettes_a_la_provencale",
+     "en": "Crevettes à la Provençale",
+     "ar": "جمبري بروفنسال",
+     "price": 19,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Shrimp, tomato, herbs, garlic-lemon butter",
+     "dAr": "جمبري مع بندورة وأعشاب وزبدة الثوم والليمون",
+     "marks": "SH D"
+    },
+    {
+     "id": "bouillabaisse",
+     "en": "Bouillabaisse",
+     "ar": "بويابيس",
+     "price": 21,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Saffron seafood soup, croutons, rouille (add half lobster 32)",
+     "dAr": "شوربة ثمار البحر بالزعفران مع خبز محمص وصلصة الروي",
+     "marks": "SF D G SH"
+    }
+   ]
+  },
+  {
+   "id": "chef",
+   "en": "Chef's Specialties",
+   "ar": "أطباق الشيف",
+   "kind": "food",
+   "items": [
+    {
+     "id": "steak_frites",
+     "en": "Steak Frites",
+     "ar": "ستيك مع بطاطا",
+     "price": 36,
+     "al": [
+      "gluten",
+      "dairy"
+     ],
+     "dEn": "Beef tenderloin, crispy potatoes, shallot sauce",
+     "dAr": "فيليه بقر مع بطاطا مقرمشة وصلصة الكراث الأندلسي",
+     "marks": "G D"
+    },
+    {
+     "id": "la_capitale_burger",
+     "en": "La Capitale Burger",
+     "ar": "برغر لا كابيتال",
+     "price": 22,
+     "al": [
+      "eggs",
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Beef patty, mushroom jam, Comté, beef bacon, fries",
+     "dAr": "قرص لحم بقر مع مربى الفطر وجبنة كونتيه ولحم مقدد بقري وبطاطا",
+     "marks": "E D G"
+    },
+    {
+     "id": "confit_de_canard",
+     "en": "Confit de Canard",
+     "ar": "كونفي البط",
+     "price": 28,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Duck leg confit, orange glaze, carrot purée",
+     "dAr": "فخذ بط كونفي بصلصة البرتقال وهريس الجزر",
+     "marks": "D"
+    },
+    {
+     "id": "escalope_de_poulet_panee",
+     "en": "Escalope de Poulet Panée",
+     "ar": "إسكالوب دجاج",
+     "price": 23,
+     "al": [
+      "dairy",
+      "gluten",
+      "eggs"
+     ],
+     "dEn": "Breaded chicken, mashed potatoes, green beans",
+     "dAr": "دجاج مقرمش مع بطاطا مهروسة وفاصوليا خضراء",
+     "marks": "D G E"
+    },
+    {
+     "id": "jarret_d_agneau",
+     "en": "Jarret d'Agneau",
+     "ar": "موزة خاروف",
+     "price": 26,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Braised lamb shank, garlic mash, polenta chips",
+     "dAr": "موزة خاروف مطهوة ببطء مع هريس الثوم وأصابع البولنتا",
+     "marks": "D"
+    }
+   ]
+  },
+  {
+   "id": "veg",
+   "en": "Vegetarian",
+   "ar": "نباتي",
+   "kind": "food",
+   "items": [
+    {
+     "id": "ravioli",
+     "en": "Ravioli",
+     "ar": "رافيولي",
+     "price": 17,
+     "al": [
+      "dairy",
+      "gluten",
+      "eggs",
+      "vegetarian"
+     ],
+     "dEn": "Spinach and cheese ravioli, tarragon butter",
+     "dAr": "رافيولي بالسبانخ والجبنة بزبدة الطرخون",
+     "marks": "D G V E"
+    },
+    {
+     "id": "tarte_a_l_oignon",
+     "en": "Tarte à l'Oignon",
+     "ar": "تارت البصل",
+     "price": 16,
+     "al": [
+      "dairy",
+      "gluten",
+      "treenuts",
+      "vegetarian"
+     ],
+     "dEn": "Caramelized onion tart, Roquefort, green salad",
+     "dAr": "تارت بصل مكرمل مع جبنة روكفور وسلطة خضراء",
+     "marks": "D G N V"
+    },
+    {
+     "id": "tagliatelle_maison_aux_champignons",
+     "en": "Tagliatelle Maison aux Champignons",
+     "ar": "تالياتيلي بالفطر",
+     "price": 21,
+     "al": [
+      "dairy",
+      "vegetarian"
+     ],
+     "dEn": "House pasta, seasonal mushrooms, parmesan (add truffle 9)",
+     "dAr": "باستا البيت مع فطر الموسم وبارميزان",
+     "marks": "V D"
+    },
+    {
+     "id": "gratin_de_blettes",
+     "en": "Gratin de Blettes",
+     "ar": "غراتان السلق",
+     "price": 19,
+     "al": [
+      "dairy",
+      "gluten",
+      "vegetarian"
+     ],
+     "dEn": "Baked Swiss chard, parmesan sauce, breadcrumbs",
+     "dAr": "سلق بالفرن مع صلصة البارميزان وفتات الخبز",
+     "marks": "D G V"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "en": "Land Dishes",
+   "ar": "أطباق اللحوم",
+   "kind": "food",
+   "items": [
+    {
+     "id": "filet_de_boeuf",
+     "en": "Filet de Boeuf",
+     "ar": "فيليه بقر",
+     "price": 59,
+     "al": [
+      "dairy",
+      "gluten",
+      "eggs"
+     ],
+     "dEn": "Beef tenderloin, potato mille-feuille, porcini sauce",
+     "dAr": "فيليه بقر مع ميل فوي البطاطا وصلصة فطر البورسيني",
+     "marks": "D G E"
+    },
+    {
+     "id": "rib_eye",
+     "en": "Rib Eye",
+     "ar": "ريب آي",
+     "price": 55,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Ribeye, glazed carrots, Lyonnaise potatoes, peppercorn sauce",
+     "dAr": "ريب آي مع جزر مكرمل وبطاطا ليونيز وصلصة الفلفل",
+     "marks": "D"
+    },
+    {
+     "id": "cote_de_boeuf",
+     "en": "Côte de Boeuf",
+     "ar": "كوت دو بوف",
+     "price": 157,
+     "al": [
+      "soy",
+      "dairy"
+     ],
+     "dEn": "Tomahawk steak, vegetables, fries, entrecôte sauce",
+     "dAr": "ستيك توماهوك مع خضار وبطاطا وصلصة الأنتركوت",
+     "marks": "SY D"
+    },
+    {
+     "id": "contre_filet",
+     "en": "Contre Filet",
+     "ar": "كونتر فيليه",
+     "price": 81,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Wagyu strip loin, asparagus, black garlic, peppercorn sauce (add truffle 9 or foie gras 18)",
+     "dAr": "ستريب لوين واغيو مع هليون وثوم أسود وصلصة الفلفل",
+     "marks": "D"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "en": "Sea Dishes",
+   "ar": "أطباق البحر",
+   "kind": "food",
+   "items": [
+    {
+     "id": "filet_de_poisson",
+     "en": "Filet de Poisson",
+     "ar": "فيليه سمك",
+     "price": 39,
+     "al": [],
+     "dEn": "Grilled sea bass, ratatouille, basil oil",
+     "dAr": "سمك قاروص مشوي مع راتاتوي وزيت الريحان",
+     "marks": "SF"
+    },
+    {
+     "id": "dover_sole_meuniere",
+     "en": "Dover Sole Meunière",
+     "ar": "سمك موسى مونيير",
+     "price": 51,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Sole, potato purée, lemon, brown butter",
+     "dAr": "سمك موسى مع هريس البطاطا وليمون وزبدة محمّرة",
+     "marks": "D SF G"
+    },
+    {
+     "id": "filet_de_saumon",
+     "en": "Filet de Saumon",
+     "ar": "فيليه سلمون",
+     "price": 33,
+     "al": [
+      "dairy",
+      "gluten"
+     ],
+     "dEn": "Salmon, asparagus, wild mushrooms, quinoa",
+     "dAr": "سلمون مع هليون وفطر بري وكينوا",
+     "marks": "SF D G"
+    },
+    {
+     "id": "risotto_aux_fruits_de_mer",
+     "en": "Risotto aux Fruits de Mer",
+     "ar": "ريزوتو ثمار البحر",
+     "price": 29,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Seafood risotto, tomato, parmesan",
+     "dAr": "ريزوتو ثمار البحر مع بندورة وبارميزان",
+     "marks": "SH D SF"
+    },
+    {
+     "id": "homard_grille",
+     "en": "Homard Grillé",
+     "ar": "لوبستر مشوي",
+     "price": 65,
+     "al": [
+      "dairy"
+     ],
+     "dEn": "Grilled lobster, garlic herb butter",
+     "dAr": "لوبستر مشوي بزبدة الثوم والأعشاب",
+     "marks": "SH D"
+    }
+   ]
+  },
+  {
+   "id": "sides",
+   "en": "Accompaniments",
+   "ar": "أطباق جانبية",
+   "kind": "food",
+   "items": [
+    {
+     "id": "pommes_frites",
+     "en": "Pommes Frites",
+     "ar": "بطاطا مقلية",
+     "price": 9,
+     "al": [
+      "gluten",
+      "vegan"
+     ],
+     "dEn": "Fries with thyme (add truffle and parmesan 5)",
+     "dAr": "بطاطا مقلية بالزعتر",
+     "marks": "VE G"
+    },
+    {
+     "id": "legumes_sautes",
+     "en": "Légumes Sautés",
+     "ar": "خضار سوتيه",
+     "price": 7,
+     "al": [
+      "vegan"
+     ],
+     "dEn": "Sautéed vegetables",
+     "dAr": "خضار سوتيه",
+     "marks": "VE"
+    },
+    {
+     "id": "pomme_puree",
+     "en": "Pomme Purée",
+     "ar": "بطاطا مهروسة",
+     "price": 7,
+     "al": [
+      "dairy",
+      "treenuts"
+     ],
+     "dEn": "Mashed potatoes, chicken jus",
+     "dAr": "بطاطا مهروسة مع مرق الدجاج",
+     "marks": "D N"
+    },
+    {
+     "id": "epinards_cremeux",
+     "en": "Épinards Crémeux",
+     "ar": "سبانخ بالكريمة",
+     "price": 8,
+     "al": [
+      "dairy",
+      "vegetarian"
+     ],
+     "dEn": "Creamed spinach, parmesan",
+     "dAr": "سبانخ بالكريمة والبارميزان",
+     "marks": "V D"
+    },
+    {
+     "id": "champignons_sautes",
+     "en": "Champignons Sautés",
+     "ar": "فطر سوتيه",
+     "price": 8,
+     "al": [
+      "dairy",
+      "vegetarian"
+     ],
+     "dEn": "Sautéed mushrooms, garlic herb butter",
+     "dAr": "فطر سوتيه بزبدة الثوم والأعشاب",
+     "marks": "V D"
+    },
+    {
+     "id": "gratin_dauphinois",
+     "en": "Gratin Dauphinois",
+     "ar": "غراتان دوفينوا",
+     "price": 8,
+     "al": [
+      "dairy",
+      "vegetarian"
+     ],
+     "dEn": "Potato gratin, cream, Emmental",
+     "dAr": "غراتان بطاطا بالكريمة وجبنة إيمنتال",
+     "marks": "V D"
+    }
+   ]
+  }
+ ]
+}
