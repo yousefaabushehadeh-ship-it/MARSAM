@@ -19,6 +19,26 @@
    "gathered": "2026-12-15",
    "items": 42,
    "link": "index.html?r=la-capitale"
+  },
+  {
+   "slug": "32-north",
+   "nameAr": "32 نورث",
+   "nameEn": "32º North",
+   "tier": "upscale",
+   "city": "Amman",
+   "gathered": "2026-12-16",
+   "items": 63,
+   "link": "index.html?r=32-north"
+  },
+  {
+   "slug": "shahrazad",
+   "nameAr": "شهرزاد",
+   "nameEn": "Shahrazad",
+   "tier": "ordinary",
+   "city": "Amman",
+   "gathered": "2026-12-16",
+   "items": 43,
+   "link": "index.html?r=shahrazad"
   }
  ]
 }
