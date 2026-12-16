@@ -78,9 +78,12 @@ if (R) {
   const n = R.brand.nameAr, logo = R.emblem
   document.title = 'سلس × ' + n
   document.querySelector('link[rel=icon]').href = logo
-  document.querySelectorAll('header .logo, .boot img').forEach(i => { i.src = logo; i.alt = n })
+  document.querySelectorAll('header .logo').forEach(i => { i.src = logo; i.alt = n })
   document.querySelector('header h1').textContent = 'سلس × ' + n
-  const b = document.querySelector('.boot div'); if (b) b.textContent = 'عم بجهّز ' + n + '…'
+  addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.boot img').forEach(i => { i.src = logo; i.alt = n })
+    const b = document.querySelector('.boot div'); if (b) b.textContent = 'عم بجهّز ' + n + '…'
+  })
   // the restaurant's own animated intro (restaurants/intro.html) replaces Almarsam's
   const it = document.querySelector('#intro iframe')
   if (it) { it.src = 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) + '#splash'; it.title = n; it.parentNode.style.background = (R.intro && R.intro.colors && R.intro.colors.bg2) || '#111' }
@@ -91,7 +94,10 @@ if (R) {
 for name in ['index', 'customer', 'cashier', 'kitchen', 'waiter', 'owner']:
     p = ROOT / f'{name}.html'
     s = p.read_text(encoding='utf8')
-    s = re.sub(r'(<script src="salas-server\.js\?v=\d+"></script>)', lambda m: (LOADER if LOADER not in s else '') + m.group(1), s, count=1)
+    # data.js must load before the branding script below reads window.SALAS_RESTAURANT
+    if LOADER in s and s.index(LOADER) > s.index('<div id="intro">'):
+        s = s.replace(LOADER, '')
+    s = patch(s, '<div id="intro">', LOADER + '<div id="intro">', name=f'{name} loader')
     s = patch(s, '<main id="main">', BRANDING + '<main id="main">', name=f'{name} branding')
     # the intro is Almarsam's; with a restaurant it is gone, so do not wait for it
     # a tab that replays the restaurant's intro
@@ -105,5 +111,11 @@ for name in ['index', 'customer', 'cashier', 'kitchen', 'waiter', 'owner']:
               "const href = client ? withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))", name=f'{name} link3')
     s = patch(s, "document.title = v.label + ' · المرسم'", "document.title = v.label + ' · ' + (R ? R.brand.nameAr : 'المرسم')", name=f'{name} solo title')
     p.write_text(s, encoding='utf8')
+
+# intro.html: inside a restaurant's pages, Almarsam's intro hands over to the restaurant's own
+p = ROOT / 'intro.html'
+s = p.read_text(encoding='utf8')
+s = patch(s, '<!doctype html><html><head>', '<!doctype html><html><head>' + '<script>try{var X=window.top.SALAS_RESTAURANT;if(X&&/^[a-z0-9-]+$/.test(X.slug))location.replace("restaurants/intro.html?r="+X.slug+location.hash)}catch(e){}</script>', name='intro handover')
+p.write_text(s, encoding='utf8')
 
 print('patched')

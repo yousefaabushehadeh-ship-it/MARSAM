@@ -51,14 +51,14 @@
  ],
  "intro": {
   "style": "elegant",
-  "motif": "deco",
+  "motif": "skyline",
   "colors": {
-   "bg1": "#22344A",
-   "bg2": "#0A111A",
-   "accent": "#D4B072",
-   "disc": "#14202E",
-   "ink": "#F5F1E8",
-   "soft": "rgba(245,241,232,.72)"
+   "bg1": "#1B2B44",
+   "bg2": "#04070C",
+   "accent": "#7FC8F8",
+   "disc": "#0E1726",
+   "ink": "#F2F6FB",
+   "soft": "rgba(242,246,251,.72)"
   },
   "featured": [
    "beef_tenderloin",

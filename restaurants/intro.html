@@ -164,6 +164,38 @@ function drawMotif(kind) {
       const l = add('line', { x1: -200, y1: y, x2: 1800, y2: y - 120, stroke: ac, 'stroke-width': .8, opacity: .18 })
       l.animate([{ transform: 'translateX(-260px)' }, { transform: 'translateX(260px)' }], { duration: 9000 + i * 1500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
     }
+  } else if (kind === 'skyline') {
+    // rooftop at night: Amman's hills and lights below, stars, a latitude line at 32° North
+    for (let i = 0; i < 70; i++) {
+      const c = add('circle', { cx: rnd() * 1600, cy: rnd() * 520, r: .8 + rnd() * 2, fill: '#fff', opacity: .25 + rnd() * .5 })
+      c.animate([{ opacity: .1 }, { opacity: .8 }], { duration: 900 + rnd() * 2200, delay: rnd() * 1500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    }
+    const lat = add('line', { x1: 0, y1: 470, x2: 1600, y2: 470, stroke: ac, 'stroke-width': 1.4, opacity: .45, 'stroke-dasharray': '6 10' })
+    lat.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -320 }], { duration: 6000, iterations: Infinity })
+    for (let layer = 0; layer < 3; layer++) {
+      let d = `M0 1000 L0 ${760 + layer * 70}`, x = 0
+      while (x < 1600) { const w = 30 + rnd() * 70, h = 760 + layer * 70 - rnd() * (110 - layer * 30); d += ` L${x} ${h} L${x + w} ${h}`; x += w }
+      add('path', { d: d + ' L1600 1000 Z', fill: layer === 2 ? '#05080d' : '#0b1420', opacity: .55 + layer * .2 })
+      for (let i = 0; i < 26 - layer * 6; i++) {
+        const w = add('rect', { x: rnd() * 1600, y: 800 + layer * 60 + rnd() * 120, width: 5, height: 7, fill: ac, opacity: 0 })
+        w.animate([{ opacity: 0 }, { opacity: .55 + rnd() * .4 }], { delay: 600 + rnd() * 2600, duration: 500, fill: 'forwards' })
+      }
+    }
+  } else if (kind === 'embers') {
+    // charcoal grill: glowing grill bars at the bottom, embers and smoke rising
+    for (let i = 0; i < 7; i++) {
+      const b = add('rect', { x: -40, y: 860 + i * 26, width: 1680, height: 9, rx: 4, fill: ac, opacity: .16 })
+      b.animate([{ opacity: .08 }, { opacity: .3 }], { duration: 1200 + rnd() * 900, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    }
+    for (let i = 0; i < 60; i++) {
+      const c = add('circle', { cx: rnd() * 1600, cy: 900 + rnd() * 120, r: 2 + rnd() * 5, fill: i % 3 ? ac : '#ff7a3d', opacity: 0 })
+      c.animate([{ opacity: 0, transform: 'translate(0,0)' }, { opacity: .9, offset: .15 }, { opacity: 0, transform: `translate(${(rnd() - .5) * 160}px,${-400 - rnd() * 500}px)` }], { duration: 2600 + rnd() * 2600, delay: rnd() * 2600, iterations: Infinity, easing: 'ease-out' })
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = 200 + i * 300 + rnd() * 80
+      const p = add('path', { d: `M${x} 900 C ${x - 80} 720, ${x + 80} 560, ${x} 380`, fill: 'none', stroke: '#fff', 'stroke-width': 26, 'stroke-linecap': 'round', opacity: .05 })
+      p.animate([{ transform: 'translateY(40px)', opacity: 0 }, { opacity: .08 }, { transform: 'translateY(-160px)', opacity: 0 }], { duration: 5000 + rnd() * 2000, delay: rnd() * 1500, iterations: Infinity })
+    }
   } else {
     for (let i = 0; i < 40; i++) {
       const c = add('circle', { cx: rnd() * 1600, cy: rnd() * 1000, r: 2 + rnd() * 6, fill: ac, opacity: .15 + rnd() * .25 })
