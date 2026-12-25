@@ -59,7 +59,8 @@
    "hummus"
   ],
   "line": "مشاوي وكفتة وصواني بقلب وسط البلد",
-  "mark": "ش"
+  "mark": "ش",
+  "own": true
  },
  "categories": [
   {
@@ -445,5 +446,6 @@
     }
    ]
   }
- ]
+ ],
+ "logo": "brand-logo.svg"
 }

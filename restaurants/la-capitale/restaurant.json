@@ -670,10 +670,10 @@
   "style": "elegant",
   "motif": "deco",
   "colors": {
-   "bg1": "#24324F",
-   "bg2": "#0B111E",
+   "bg1": "#173A31",
+   "bg2": "#06120E",
    "accent": "#C9A45C",
-   "disc": "#1F2A44",
+   "disc": "#173A31",
    "ink": "#F6F1E6",
    "soft": "rgba(246,241,230,.72)"
   },
@@ -685,6 +685,7 @@
    "homard_grille"
   ],
   "line": "براسري فرنسية بفندق الفورسيزنز، عمّان",
-  "mark": "LC"
+  "mark": "LC",
+  "own": true
  }
 }

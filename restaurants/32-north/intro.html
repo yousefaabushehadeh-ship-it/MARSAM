@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>32 نورث · سلس</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;500&display=swap">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
+#replay{position:absolute;top:16px;left:16px;z-index:5;font:700 14px "Cairo",sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 16px;cursor:pointer;opacity:.7}
+body.splash #replay{display:none}
+.foot{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font:600 clamp(12px,1.8vmin,15px) "Cairo",sans-serif;opacity:0;letter-spacing:.03em}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important}}
+
+/* 32º North (Grand Hyatt Amman): the name is Amman's latitude.
+   A globe turns, the 32nd parallel lights up, a pin drops on Amman, and the pin's ring becomes the "º" of 32º. */
+body{background:radial-gradient(110% 90% at 50% 40%,#1b2b44,#04070c);color:#f2f6fb}
+#art{position:absolute;left:50%;top:47%;width:min(92vmin,760px);transform:translate(-50%,-50%);overflow:visible}
+#art *{transform-box:fill-box;transform-origin:center}
+.mer,.par,#rim{fill:none;stroke:#7fc8f8;stroke-width:1.2;opacity:.35}
+#rim{opacity:.7;stroke-width:1.6}
+#lat{fill:none;stroke:#7fc8f8;stroke-width:4;filter:drop-shadow(0 0 8px #7fc8f8)}
+#pin{fill:#fff} .pring{fill:none;stroke:#fff;stroke-width:2}
+#deg{fill:none;stroke:#7fc8f8;stroke-width:9}
+#num{font:700 300px "Playfair Display",serif;fill:#f2f6fb;font-variant-numeric:lining-nums}
+#north{font:500 46px "Montserrat",sans-serif;fill:#7fc8f8;letter-spacing:.55em}
+#coords{font:300 22px "Montserrat",sans-serif;fill:rgba(242,246,251,.7);letter-spacing:.2em}
+#ar{font:800 30px "Cairo",sans-serif;fill:rgba(242,246,251,.85)}
+.rule{stroke:#7fc8f8;stroke-width:1.2;opacity:.6}
+.foot b{color:#7fc8f8}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div id="stage">
+<svg id="stars" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg id="art" viewBox="0 0 1000 1000" aria-label="32 North">
+<g id="globe">
+ <circle id="rim" cx="500" cy="400" r="230" pathLength="1000" stroke-dasharray="1000"/>
+ <g id="mers"><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="0"/><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="30"/><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="60"/><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="90"/><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="120"/><ellipse class="mer" cx="500" cy="400" rx="230" ry="230" data-p="150"/></g>
+ <g id="pars"><ellipse class="par" cx="500" cy="599.2" rx="115.0" ry="11.5"/><ellipse class="par" cx="500" cy="515.0" rx="199.2" ry="19.9"/><ellipse class="par" cx="500" cy="400.0" rx="230.0" ry="23.0"/><ellipse class="par" cx="500" cy="285.0" rx="199.2" ry="19.9"/><ellipse class="par" cx="500" cy="200.8" rx="115.0" ry="11.5"/></g>
+ <path id="lat" d="M304.9 278.1 A195.1 19.5 0 0 0 695.1 278.1" pathLength="1000" stroke-dasharray="1000"/>
+</g>
+<g id="pinG"><circle class="pring" id="ring1" cx="614.6" cy="293.9" r="14"/><circle class="pring" id="ring2" cx="614.6" cy="293.9" r="14"/><circle id="pin" cx="614.6" cy="293.9" r="7"/></g>
+<text id="num" x="470" y="560" text-anchor="middle" direction="ltr">32</text>
+<circle id="deg" cx="0" cy="0" r="26" opacity="0"/>
+<text id="north" x="500" y="660" text-anchor="middle" direction="ltr">NORTH</text>
+<line class="rule" id="r1" x1="250" y1="712" x2="410" y2="712"/><line class="rule" id="r2" x1="590" y1="712" x2="750" y2="712"/>
+<text id="coords" x="500" y="720" text-anchor="middle" direction="ltr">AMMAN</text>
+<text id="ar" x="500" y="790" text-anchor="middle">مطعم 32 نورث · جراند حياة عمّان</text>
+</svg>
+<div class="foot" id="foot">منيو 32 نورث على <b>سلس</b></div>
+<button id="replay">إعادة</button>
+</div>
+<script>
+// shared bits for each restaurant's own intro page (inlined into each page)
+const splash = location.hash === '#splash'
+if (splash) document.body.classList.add('splash')
+const A = (el, kf, o) => el.animate(kf, { fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)', ...o })
+function endSplash(at) { if (splash) A(document.getElementById('stage'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.05)' }], { delay: at || 5250, duration: 400, easing: 'ease-in' }) }
+document.getElementById('replay').onclick = () => { document.getAnimations().forEach(a => a.cancel()); run() }
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+
+const $ = id => document.getElementById(id)
+const PIN = [614.6, 293.9]
+function run() {
+  seed = 5
+  const st = $('stars'); st.innerHTML = ''
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+    c.setAttribute('cx', rnd() * 1600); c.setAttribute('cy', rnd() * 1000); c.setAttribute('r', .6 + rnd() * 1.8); c.setAttribute('fill', '#fff'); st.append(c)
+    c.animate([{ opacity: .1 }, { opacity: .75 }], { duration: 900 + rnd() * 2000, delay: rnd() * 1500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+  }
+  // the globe turns: each meridian is a circle squeezed by cos(angle)
+  document.querySelectorAll('.mer').forEach(m => {
+    const p = +m.dataset.p, kf = []
+    for (let i = 0; i <= 24; i++) kf.push({ transform: `scaleX(${Math.cos((p + i * 7.5) * Math.PI / 180).toFixed(3)})` })
+    m.animate(kf, { duration: 4000, iterations: Infinity, easing: 'linear' })
+    A(m, [{ opacity: 0 }, { opacity: .35 }], { delay: 300, duration: 700, composite: 'replace' })
+  })
+  A($('rim'), [{ strokeDashoffset: 1000 }, { strokeDashoffset: 0 }], { delay: 0, duration: 900, easing: 'ease-in-out' })
+  document.querySelectorAll('.par').forEach((p, k) => A(p, [{ opacity: 0 }, { opacity: .3 }], { delay: 600 + k * 80, duration: 500 }))
+  A($('lat'), [{ strokeDashoffset: 1000 }, { strokeDashoffset: 0 }], { delay: 1000, duration: 700, easing: 'ease-in-out' })
+  A($('pin'), [{ opacity: 0, transform: 'translateY(-120px) scale(.6)' }, { opacity: 1, transform: 'translateY(0) scale(1.4)', offset: .75 }, { opacity: 1, transform: 'scale(1)' }], { delay: 1550, duration: 500 })
+  ;['ring1', 'ring2'].forEach((r, k) => A($(r), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: .9, offset: .1 }, { opacity: 0, transform: 'scale(3.2)' }], { delay: 1950 + k * 300, duration: 900, easing: 'ease-out' }))
+  // the globe steps back; the pin flies to the corner of "32" and opens into the degree ring
+  A($('globe'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.55) translateY(-120px)' }], { delay: 2450, duration: 700, easing: 'cubic-bezier(.6,0,.3,1)' })
+  document.fonts.ready.then(() => {
+    const b = $('num').getBBox(), dx = b.x + b.width + 30, dy = 560 - 300 * .71 + 30
+    const deg = $('deg'); deg.setAttribute('cx', dx); deg.setAttribute('cy', dy)
+    A($('pin'), [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx - PIN[0]}px,${dy - PIN[1]}px) scale(1)` }], { delay: 2550, duration: 650, easing: 'cubic-bezier(.6,0,.3,1)', composite: 'add' })
+    A($('pin'), [{ opacity: 1 }, { opacity: 0 }], { delay: 3150, duration: 150, composite: 'replace' })
+    A(deg, [{ opacity: 0, transform: 'scale(.25)' }, { opacity: 1, transform: 'scale(1.15)', offset: .7 }, { opacity: 1, transform: 'scale(1)' }], { delay: 3150, duration: 450 })
+  })
+  A($('num'), [{ opacity: 0, transform: 'translateY(40px)', clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)' }], { delay: 2700, duration: 650 })
+  A($('north'), [{ opacity: 0, letterSpacing: '1.4em' }, { opacity: 1, letterSpacing: '.55em' }], { delay: 3300, duration: 800 })
+  A($('coords'), [{ opacity: 0 }, { opacity: 1 }], { delay: 3650, duration: 500 })
+  ;['r1', 'r2'].forEach((r, k) => A($(r), [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: .6, transform: 'scaleX(1)' }], { delay: 3600, duration: 600 }))
+  A($('ar'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: 3850, duration: 500 })
+  A($('foot'), [{ opacity: 0 }, { opacity: .8 }], { delay: 4200, duration: 500 })
+  endSplash()
+}
+run()
+</script></body></html>

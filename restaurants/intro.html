@@ -65,7 +65,9 @@ body.elegant .dish .ph{border-width:1.5px}
 const R = window.SALAS_RESTAURANT
 const splash = location.hash === '#splash'
 if (splash) document.body.classList.add('splash')
-if (!R) { document.getElementById('none').style.display = 'flex' } else run()
+// a restaurant with its own intro, studied from its logo, lives at restaurants/<slug>/intro.html
+if (R && R.intro && R.intro.own) location.replace(R.slug + '/intro.html' + location.hash)
+else if (!R) { document.getElementById('none').style.display = 'flex' } else run()
 
 function run() {
   const I = R.intro || {}
