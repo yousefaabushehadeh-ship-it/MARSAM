@@ -27,29 +27,52 @@ def patch(text, old, new, count=1, name=''):
 
 
 # ---------- salas-server.js ----------
+# The bundle is minified, so its short names change with every build: they are read from the code first.
 p = ROOT / 'salas-server.js'
 s = p.read_text(encoding='utf8')
+
+
+def name(pattern, what):
+    m = re.search(pattern, s)
+    if not m:
+        sys.exit(f'{what}: not found in salas-server.js')
+    return m.group(1)
+
+
+if R not in s:
+    KEY = name(r'([\w$]+)="almarsam-salas-v4"', 'saved state key')
+    DB = name(r'else\{([\w$]+)=new [\w$]+\.Database,\1\.exec\(`', 'database')
+    CACHE = name(r'`\),([\w$]+)\.clear\(\);for\(let m of [\w$]+\.values\(\)\)URL\.revokeObjectURL', 'media cache')
+    URLS = name(r'for\(let m of ([\w$]+)\.values\(\)\)URL\.revokeObjectURL', 'media urls')
+    BASE = name(r'\|\|([\w$]+)\+"seed-media/almarsam-emblem\.png";let c=', 'base path')
+    LOGO = name(r'return ([\w$]+)&&' + re.escape(URLS) + r'\.get\(\1\)\|\|', 'logo key')
+    API = name(r'window\.SALAS=([\w$]+);', 'SALAS object')
+else:
+    KEY = DB = CACHE = URLS = BASE = LOGO = API = None
+
 NS = f'({R}?{R}.slug+"-":"almarsam-")'
-s = patch(s, 'Cq="almarsam-salas-v4"', f'Cq={NS}+"salas-v4"', name='saved state')
+if KEY:
+    s = patch(s, f'{KEY}="almarsam-salas-v4"', f'{KEY}={NS}+"salas-v4"', name='saved state')
 s = patch(s, 'new BroadcastChannel("almarsam-salas-rpc")', f'new BroadcastChannel({NS}+"salas-rpc")', name='channel')
 s = patch(s, 'c.request("almarsam-salas-leader",', f'c.request({NS}+"salas-leader",', count=2, name='leader lock')
 
-# seed: after the stock Almarsam seed runs on a fresh database, swap in the restaurant
-APPLY = (f'(function(db,X){{if(!X)return;'
-         'db.run("UPDATE settings SET value = ? WHERE key = \'brand\'",[JSON.stringify(X.brand)]);'
-         'db.run("UPDATE menu SET data = ?, rev = ? WHERE id = 1",[JSON.stringify(X.menu),Date.now()]);'
-         'db.run("UPDATE branches SET name_ar = ?, name_en = ?, wifi_ssid = ?, wifi_password = ? WHERE id = \'test\'",[X.branch.nameAr,X.branch.nameEn,X.branch.wifiSsid,X.branch.wifiPassword]);'
-         f'db.run("UPDATE customers SET name = ? WHERE id = \'TESTCARD\'",[X.guestName])}})(A1,{R})')
-marker = '`),Ra.clear();for(let m of tf.values())URL.revokeObjectURL(m)'
-s = patch(s, marker, '`),' + APPLY + ',Ra.clear();for(let m of tf.values())URL.revokeObjectURL(m)', name='seed')
+if DB:
+    # seed: after the stock Almarsam seed runs on a fresh database, swap in the restaurant
+    APPLY = (f'(function(db,X){{if(!X)return;'
+             'db.run("UPDATE settings SET value = ? WHERE key = \'brand\'",[JSON.stringify(X.brand)]);'
+             'db.run("UPDATE menu SET data = ?, rev = ? WHERE id = 1",[JSON.stringify(X.menu),Date.now()]);'
+             'db.run("UPDATE branches SET name_ar = ?, name_en = ?, wifi_ssid = ?, wifi_password = ? WHERE id = \'test\'",[X.branch.nameAr,X.branch.nameEn,X.branch.wifiSsid,X.branch.wifiPassword]);'
+             f'db.run("UPDATE customers SET name = ? WHERE id = \'TESTCARD\'",[X.guestName])}})({DB},{R})')
+    marker = f'`),{CACHE}.clear();for(let m of {URLS}.values())URL.revokeObjectURL'
+    s = patch(s, marker, '`),' + APPLY + f',{CACHE}.clear();for(let m of {URLS}.values())URL.revokeObjectURL', name='seed')
 
-# media: the restaurant's own files, its logo as the emblem, and hot-linked pictures (hero)
-OLD_LIST = '[["almarsam-emblem.png","seed-media/almarsam-emblem.png","image/png"],["almarsam-hero.jpg","seed-media/almarsam-hero.jpg","image/jpeg"]]'
-s = patch(s, 'of' + OLD_LIST + ')', f'of({R}?{R}.media:{OLD_LIST}))', name='media list')
-s = patch(s, 'return Xs&&tf.get(Xs)||tA+"seed-media/almarsam-emblem.png";let c=tf.get(A);return c||(',
-          f'return Xs&&tf.get(Xs)||tA+({R}?{R}.emblem:"seed-media/almarsam-emblem.png");let c=tf.get(A);return c||({R}&&{R}.remote&&{R}.remote[A])||(',
-          name='media lookup')
-s = patch(s, 'window.SALAS=Uq;', f'Uq.restaurant={R}?{R}.slug:"";window.SALAS=Uq;', name='slug for screens')
+    # media: the restaurant's own files, its logo as the emblem, and hot-linked pictures (hero)
+    OLD_LIST = '[["almarsam-emblem.png","seed-media/almarsam-emblem.png","image/png"],["almarsam-hero.jpg","seed-media/almarsam-hero.jpg","image/jpeg"]]'
+    s = patch(s, 'of' + OLD_LIST + ')', f'of({R}?{R}.media:{OLD_LIST}))', name='media list')
+    s = patch(s, f'return {LOGO}&&{URLS}.get({LOGO})||{BASE}+"seed-media/almarsam-emblem.png";let c={URLS}.get(A);return c||(',
+              f'return {LOGO}&&{URLS}.get({LOGO})||{BASE}+({R}?{R}.emblem:"seed-media/almarsam-emblem.png");let c={URLS}.get(A);return c||({R}&&{R}.remote&&{R}.remote[A])||(',
+              name='media lookup')
+    s = patch(s, f'window.SALAS={API};', f'{API}.restaurant={R}?{R}.slug:"";window.SALAS={API};', name='slug for screens')
 p.write_text(s, encoding='utf8')
 
 # ---------- shim.js: keep each restaurant's saved phone state (login, cart, prefs) apart ----------
