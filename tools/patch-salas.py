@@ -40,7 +40,8 @@ def name(pattern, what):
 
 
 if R not in s:
-    KEY = name(r'([\w$]+)="almarsam-salas-v4"', 'saved state key')
+    KEY = name(r'([\w$]+)="almarsam-salas-v\d+"', 'saved state key')
+    VER = re.search(r'"almarsam-salas-(v\d+)"', s).group(1)
     DB = name(r'else\{([\w$]+)=new [\w$]+\.Database,\1\.exec\(`', 'database')
     CACHE = name(r'`\),([\w$]+)\.clear\(\);for\(let m of [\w$]+\.values\(\)\)URL\.revokeObjectURL', 'media cache')
     URLS = name(r'for\(let m of ([\w$]+)\.values\(\)\)URL\.revokeObjectURL', 'media urls')
@@ -48,11 +49,11 @@ if R not in s:
     LOGO = name(r'return ([\w$]+)&&' + re.escape(URLS) + r'\.get\(\1\)\|\|', 'logo key')
     API = name(r'window\.SALAS=([\w$]+);', 'SALAS object')
 else:
-    KEY = DB = CACHE = URLS = BASE = LOGO = API = None
+    KEY = DB = CACHE = URLS = BASE = LOGO = API = VER = None
 
 NS = f'({R}?{R}.slug+"-":"almarsam-")'
 if KEY:
-    s = patch(s, f'{KEY}="almarsam-salas-v4"', f'{KEY}={NS}+"salas-v4"', name='saved state')
+    s = patch(s, f'{KEY}="almarsam-salas-{VER}"', f'{KEY}={NS}+"salas-{VER}"', name='saved state')
 s = patch(s, 'new BroadcastChannel("almarsam-salas-rpc")', f'new BroadcastChannel({NS}+"salas-rpc")', name='channel')
 s = patch(s, 'c.request("almarsam-salas-leader",', f'c.request({NS}+"salas-leader",', count=2, name='leader lock')
 
@@ -124,14 +125,14 @@ for name in ['index', 'customer', 'cashier', 'kitchen', 'waiter', 'owner']:
     s = patch(s, '<main id="main">', BRANDING + '<main id="main">', name=f'{name} branding')
     # the intro is Almarsam's; with a restaurant it is gone, so do not wait for it
     # a tab that replays the restaurant's intro
-    s = patch(s, "// the guest's link carries the table's key",
-              "if (R) VIEWS.intro = { label: 'الأنميشن', src: 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) }\n// the guest's link carries the table's key", name=f'{name} intro tab')
+    s = patch(s, "// the guest's link is the table's printed QR",
+              "if (R) VIEWS.intro = { label: 'الأنميشن', src: 'restaurants/intro.html?r=' + encodeURIComponent(R.slug) }\n// the guest's link is the table's printed QR", name=f'{name} intro tab')
     # keep ?r= on the "open alone" links
-    s = patch(s, "a.href = 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')",
-              "a.href = withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))", name=f'{name} link1')
+    s = patch(s, "a.href = 'customer.html?b=test&t=05'",
+              "a.href = withR('customer.html?b=test&t=05')", name=f'{name} link1')
     s = patch(s, ": PAGES[k]\n", ": (PAGES[k] && withR(PAGES[k]))\n", name=f'{name} link2')
-    s = patch(s, "const href = client ? 'customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : '')",
-              "const href = client ? withR('customer.html?b=test&t=05' + (liveKey ? '&k=' + liveKey : ''))", name=f'{name} link3')
+    s = patch(s, "const href = client ? 'customer.html?b=test&t=05'",
+              "const href = client ? withR('customer.html?b=test&t=05')", name=f'{name} link3')
     s = patch(s, "document.title = v.label + ' · المرسم'", "document.title = v.label + ' · ' + (R ? R.brand.nameAr : 'المرسم')", name=f'{name} solo title')
     p.write_text(s, encoding='utf8')
 
